@@ -1,0 +1,730 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Finals Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one narrow working column. Subject switch on top, four tabs, then the active view. OM and OB swap the accent. */
+:root {
+  --bg: #F2F5F4;
+  --surface: #FFFFFF;
+  --sunk: #E8EEEC;
+  --ink: #12201F;
+  --muted: #55656300;
+  --muted: #566866;
+  --line: #D5DFDC;
+  --accent: #0B6B63;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D9EEEB;
+  --good: #19703F;
+  --good-soft: #DCF1E4;
+  --bad: #B02A22;
+  --bad-soft: #F8E1DE;
+  --f-display: "Space Grotesk", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+:root[data-subject="ob"] { --accent: #B2402B; --accent-soft: #F6E1DC; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1514; --surface: #162120; --sunk: #1D2B2A; --ink: #E5EEEC; --muted: #9DB1AE; --line: #2B3C3A;
+    --accent: #4CC3B6; --accent-ink: #072320; --accent-soft: #1A3A37;
+    --good: #5ED08C; --good-soft: #17301F; --bad: #FF8F85; --bad-soft: #3A1B18;
+    color-scheme: dark;
+  }
+  :root[data-subject="ob"]:not([data-theme="light"]) { --accent: #F0896F; --accent-ink: #2A0F08; --accent-soft: #3B2019; }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1514; --surface: #162120; --sunk: #1D2B2A; --ink: #E5EEEC; --muted: #9DB1AE; --line: #2B3C3A;
+  --accent: #4CC3B6; --accent-ink: #072320; --accent-soft: #1A3A37;
+  --good: #5ED08C; --good-soft: #17301F; --bad: #FF8F85; --bad-soft: #3A1B18;
+  color-scheme: dark;
+}
+:root[data-theme="dark"][data-subject="ob"] { --accent: #F0896F; --accent-ink: #2A0F08; --accent-soft: #3B2019; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; line-height: 1.2; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 860px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.label { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* web layout */
+.wrap { max-width: 1200px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1.5px solid var(--line); }
+.topbar .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; }
+.mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 16px; }
+.topbar .right { display: flex; align-items: center; gap: 10px; }
+.user { display: flex; align-items: center; gap: 9px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 99px; padding: 4px 14px 4px 4px; font-weight: 600; font-size: 14px; }
+.user i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-style: normal; font-family: var(--f-display); font-weight: 700; }
+.themebtn { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 99px; padding: 8px 14px; font-weight: 500; font-size: 14px; }
+.themebtn:hover { border-color: var(--accent); }
+.themebtn svg, .tab svg { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hero { background: var(--accent-soft); border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.hero h2 { font-size: 26px; margin: 4px 0 6px; }
+.hero .mini { display: flex; gap: 22px; }
+.hero .mini b { display: block; font-family: var(--f-display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.sum { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.sum .big { color: var(--accent); }
+.sum dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; }
+.sum dt { color: var(--muted); }
+.sum dd { margin: 0; text-align: right; font-weight: 500; }
+.sum .btn { width: 100%; padding: 14px; font-size: 16px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .side { position: static; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .sum { position: static; }
+}
+@media (max-width: 560px) { .user span { display: none; } .user { padding: 4px; } .themebtn span { display: none; } .hero h2 { font-size: 21px; } }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--f-display); font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+.top .label { text-align: right; }
+.subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.subj { text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.subj b { font-family: var(--f-display); font-size: 22px; letter-spacing: .02em; }
+.subj span { font-size: 13px; color: var(--muted); }
+.subj[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.subj[aria-pressed="true"] b { color: var(--accent); }
+.tabs { display: flex; gap: 4px; border-bottom: 1.5px solid var(--line); overflow-x: auto; }
+.tab { background: none; border: 0; padding: 10px 14px; font-weight: 500; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1.5px; white-space: nowrap; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab svg { display: none; }
+@media (min-width: 961px) {
+  .tabs { flex-direction: column; border: 0; gap: 4px; overflow: visible; }
+  .tab { display: flex; align-items: center; gap: 11px; border-radius: 10px; padding: 11px 14px; border-bottom: 0; margin: 0; text-align: left; }
+  .tab:hover { background: var(--sunk); }
+  .tab[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .tab svg { display: block; }
+  .subjects { grid-template-columns: 1fr; }
+}
+.badge { font-family: var(--f-mono); font-size: 11px; background: var(--bad-soft); color: var(--bad); border-radius: 99px; padding: 1px 7px; margin-left: 6px; }
+
+/* generic */
+.panel { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel h2 { font-size: 20px; }
+.hint { color: var(--muted); font-size: 13.5px; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 11px 20px; font-weight: 600; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn.small { padding: 6px 12px; font-size: 13.5px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { background: var(--sunk); border: 1.5px solid transparent; border-radius: 8px; padding: 8px 14px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.topic { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 9px; padding: 10px 12px; cursor: pointer; background: var(--bg); min-width: 0; }
+.topic:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.topic input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.topic b { display: block; font-weight: 500; line-height: 1.3; }
+.topic small { color: var(--muted); font-size: 12.5px; }
+.tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; color: var(--muted); white-space: nowrap; }
+.tag.e { color: var(--good); border-color: var(--good); }
+.tag.m { color: var(--accent); border-color: var(--accent); }
+.tag.h { color: var(--bad); border-color: var(--bad); }
+
+/* quiz */
+.bar { height: 6px; background: var(--sunk); border-radius: 9px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.qhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.qtext { font-family: var(--f-display); font-size: 22px; line-height: 1.35; font-weight: 500; }
+.opts { display: flex; flex-direction: column; gap: 9px; }
+.opt { font-size: 15.5px; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.opt:not(:disabled):hover { border-color: var(--accent); }
+.opt kbd { font-family: var(--f-mono); font-size: 12px; background: var(--sunk); border-radius: 5px; padding: 2px 7px; flex: none; margin-top: 1px; }
+.opt span { min-width: 0; overflow-wrap: anywhere; }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.opt.dim { opacity: .6; }
+.fb { border-radius: 10px; padding: 12px 14px; border-left: 4px solid; }
+.fb.ok { background: var(--good-soft); border-color: var(--good); }
+.fb.no { background: var(--bad-soft); border-color: var(--bad); }
+.fb b { display: block; font-family: var(--f-display); }
+
+/* results / stats */
+.big { font-family: var(--f-display); font-weight: 700; font-size: 54px; line-height: 1; letter-spacing: -.02em; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.stat b { display: block; font-family: var(--f-display); font-size: 28px; font-variant-numeric: tabular-nums; }
+.meter { display: grid; grid-template-columns: minmax(120px, 1.3fr) 3fr 64px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.meter:first-of-type { border-top: 0; }
+.meter .track { height: 10px; background: var(--sunk); border-radius: 6px; overflow: hidden; }
+.meter .track i { display: block; height: 100%; background: var(--accent); }
+.meter .num { font-family: var(--f-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.meter .name { min-width: 0; line-height: 1.3; }
+.meter .name small { display: block; color: var(--muted); font-size: 12px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+th { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-top: 0; }
+.mcard { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); min-width: 0; }
+.mcard .you { color: var(--bad); }
+.mcard .ans { color: var(--good); }
+.mcard p { overflow-wrap: anywhere; }
+.empty { text-align: center; color: var(--muted); padding: 28px 8px; }
+select { font: inherit; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; max-width: 100%; }
+
+/* syllabus */
+details.sy { border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); }
+details.sy summary { cursor: pointer; padding: 12px 14px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; list-style: none; }
+details.sy summary::-webkit-details-marker { display: none; }
+details.sy summary b { font-family: var(--f-display); font-weight: 500; font-size: 17px; }
+details.sy .body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+details.sy ul { margin: 0; padding-left: 20px; }
+.note { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+#view { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+footer { color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 560px) {
+  .meter { grid-template-columns: 1fr 56px; }
+  .meter .track { grid-column: 1 / -1; grid-row: 2; }
+  .big { font-size: 44px; }
+  .qtext { font-size: 18px; }
+  .subj b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: no-preference) { .bar > i, .meter .track i { transition: width .3s; } }
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="mark">F</span>Finals Drill</div>
+    <div class="right">
+      <div class="user" title="Signed in as EscanorArrrr"><i>E</i><span>EscanorArrrr</span></div>
+      <button class="themebtn" id="themebtn" type="button"></button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="side">
+      <div class="subjects" id="subjects" role="group" aria-label="Choose a subject"></div>
+      <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    </aside>
+    <main id="view"></main>
+  </div>
+  <footer>Progress is saved in this browser only. Questions were written from the course review sheets and are practice material, not past exam papers.</footer>
+</div>
+
+<script>
+/* Subjects, topics and question banks. OM and OB are kept completely separate. */
+const SUBJECTS = {
+  om: {
+    name: "Operations Management",
+    short: "OM",
+    book: "Heizer, Render & Munson",
+    topics: [
+      { id: "om9", week: 9, ch: "Ch. 9", title: "Layout strategies",
+        terms: ["Fixed-position, process, product and work-cell layouts", "Material handling", "Assembly line balancing", "Cycle time C = available time ÷ required output", "Minimum stations = round up (total task time ÷ C)", "Line efficiency = total task time ÷ (stations × C)"] },
+      { id: "om10", week: 10, ch: "Ch. 11", title: "Supply chain management",
+        terms: ["Upstream and downstream", "Global sourcing", "Absolute and comparative advantage", "Supplier selection", "Single and multiple sourcing", "Vertical and supplier integration", "Bullwhip effect", "Supply chain resilience"] },
+      { id: "om11", week: 11, ch: "Ch. 11", title: "Outsourcing and logistics",
+        terms: ["Make-or-buy and break-even (F + vQ)", "Outsourcing vs offshoring", "Core competency", "Inbound, outbound and reverse logistics", "Third-party logistics (3PL)", "Transport modes and intermodal", "Cross-docking", "Lead time"] },
+      { id: "om12", week: 12, ch: "Ch. 12", title: "Inventory management and EOQ",
+        terms: ["Raw materials, WIP, finished goods, MRO", "Ordering, holding and shortage cost", "ABC analysis", "EOQ = √(2DS/H)", "Annual cost = (D/Q)S + (Q/2)H", "Reorder point = d × L + safety stock", "Inventory turnover = COGS ÷ average inventory"] },
+      { id: "om13", week: 13, ch: "Ch. 12, 16", title: "JIT and lean systems",
+        terms: ["Just-in-Time", "Lean operations", "Toyota Production System and jidoka", "Muda (seven wastes)", "Kaizen and 5S", "Push vs pull", "Kanban quantity = round up [demand in lead time × (1 + safety) ÷ container]"] },
+      { id: "om14", week: 14, ch: "Ch. 13", title: "Aggregate planning and S&OP",
+        terms: ["Forecast, capacity, plan and schedule", "Chase, level and mixed strategies", "Demand and capacity options", "Relevant and opportunity cost", "Ending inventory = beginning + production − demand", "S&OP: demand review, supply review, reconciliation", "Disaggregation and MPS"] },
+      { id: "om15", week: 15, ch: "Ch. 14", title: "MRP and ERP systems",
+        terms: ["Independent vs dependent demand", "MRP inputs: MPS, BOM, inventory records", "Gross and net requirements", "Planned order receipt and release", "Lot-for-lot and fixed lot size", "BOM explosion", "Closed-loop MRP", "ERP"] }
+    ]
+  },
+  ob: {
+    name: "Organizational Behaviour",
+    short: "OB",
+    book: "Robbins & Judge",
+    topics: [
+      { id: "ob9a", week: 9, ch: "Ch. 9", title: "Foundations of group behavior",
+        terms: ["Formal and informal groups", "Forming, storming, norming, performing, adjourning", "Role and role conflict", "Norms, status, cohesion", "Social loafing", "Groupthink"] },
+      { id: "ob9b", week: 9, ch: "Ch. 10", title: "Understanding work teams",
+        terms: ["Work group vs work team", "Problem-solving, self-managed, cross-functional, virtual teams", "Team effectiveness, composition, processes", "Psychological safety", "Positive synergy"] },
+      { id: "ob10", week: 10, ch: "Ch. 11", title: "Communication",
+        terms: ["Sender, encoding, channel, decoding, receiver, feedback, noise", "Downward, upward, lateral communication", "Formal and informal (grapevine)", "Channel richness", "Filtering, selective perception, information overload", "Active listening"] },
+      { id: "ob11", week: 11, ch: "Ch. 12", title: "Leadership",
+        terms: ["Trait, behavioral and contingency approaches", "Initiating structure and consideration", "Fiedler model", "Situational leadership", "Transactional vs transformational", "Four I's of transformational leadership", "Servant, authentic, ethical leadership"] },
+      { id: "ob12", week: 12, ch: "Ch. 13", title: "Power and politics",
+        terms: ["Legitimate, reward, coercive, expert, referent power", "Dependence", "Nine influence tactics", "Organizational politics", "Impression management", "Favoritism and conflict of interest"] },
+      { id: "ob13a", week: 13, ch: "Ch. 14", title: "Conflict management",
+        terms: ["Sources of conflict", "Task, process, relationship conflict", "Intrapersonal to intergroup conflict", "Functional vs dysfunctional", "Five stages of the conflict process", "Perceived vs felt conflict", "Assertiveness and cooperativeness"] },
+      { id: "ob13b", week: 13, ch: "Ch. 14", title: "Conflict styles and negotiation",
+        terms: ["Competing, accommodating, avoiding, compromising, collaborating", "Distributive vs integrative bargaining", "Position vs interest", "BATNA, reservation point, target point", "ZOPA", "Anchoring", "Mediator vs arbitrator"] },
+      { id: "ob14a", week: 14, ch: "Ch. 15", title: "Organizational structure",
+        terms: ["Work specialization", "Departmentalization", "Chain and unity of command", "Span of control", "Centralization, decentralization, formalization", "Simple, functional, divisional, matrix structures", "Mechanistic vs organic", "Virtual organization"] },
+      { id: "ob14b", week: 14, ch: "Ch. 16", title: "Organizational culture",
+        terms: ["Values, artifacts, basic assumptions", "Dominant culture and subcultures", "Strong culture", "Culture transmission", "Socialization: prearrival, encounter, metamorphosis", "Climate vs culture", "Ethical culture"] },
+      { id: "ob15a", week: 15, ch: "Ch. 18", title: "Organizational change",
+        terms: ["Forces for change", "Planned change and change agents", "Individual vs organizational resistance", "Lewin: unfreeze, change, refreeze", "Kotter's eight steps", "Participation", "Change communication"] },
+      { id: "ob15b", week: 15, ch: "Ch. 18", title: "Work stress and coping",
+        terms: ["Stress and stressors", "Challenge vs hindrance stressors", "Role ambiguity, role overload, work-life conflict", "Burnout", "Stress outcomes", "Individual coping", "Organizational stress management"] }
+    ]
+  }
+};
+
+/* Q(subject, topic, difficulty e|m|h, question, correct answer, [3 wrong answers], explanation) */
+const BANK = [];
+function Q(s, t, d, q, c, w, x) { BANK.push({ s, t, d, q, o: [c, ...w], x }); }
+
+/* ======================= OM ======================= */
+
+/* Week 9 Layout */
+Q("om","om9","e","Which layout keeps the product in one place while workers and equipment move to it?","Fixed-position layout",["Process layout","Product layout","Work-cell layout"],"In a fixed-position layout the product stays put, as in the construction of a bridge.");
+Q("om","om9","e","Which layout suits standardized, high-volume output such as a car assembly line?","Product layout",["Process layout","Fixed-position layout","Office layout"],"Product layouts arrange workstations in the sequence of production.");
+Q("om","om9","m","A hospital groups radiology, surgery and laboratory into separate departments. Which layout is this?","Process layout",["Product layout","Work-cell layout","Fixed-position layout"],"Process layouts group similar activities or equipment and suit varied products or services.");
+Q("om","om9","m","What is the main benefit of a work-cell layout?","It reduces movement and waiting for a family of similar products",["It lets the product stay in one place","It groups all identical machines in one department","It maximizes customer access to products"],"Work cells group different machines or tasks needed for a family of similar products.");
+Q("om","om9","m","A line must make 120 units in 480 minutes. Total task time is 14 minutes. What is the theoretical minimum number of stations?","4",["3","5","14"],"C = 480 ÷ 120 = 4 min. 14 ÷ 4 = 3.5, rounded up to 4.");
+Q("om","om9","m","Why can the actual number of stations be higher than the theoretical minimum?","Task precedence and indivisible tasks",["Cycle time is always ignored","Total task time falls as stations are added","Bottlenecks increase available time"],"Tasks must follow their order and cannot always be split, so perfect packing is often impossible.");
+Q("om","om9","h","A line must produce 600 units in 480 minutes and total task time is 12 minutes. What are the cycle time and the theoretical minimum number of stations?","C = 0.8 min; 15 stations",["C = 1.25 min; 10 stations","C = 0.8 min; 10 stations","C = 1.25 min; 15 stations"],"C = 480 ÷ 600 = 0.8 min. 12 ÷ 0.8 = 15 stations.");
+Q("om","om9","h","A balanced line has cycle time 5 minutes, total task time 18 minutes and uses 4 stations. What are the line efficiency and idle time per cycle?","90% efficiency; 2 minutes idle",["80% efficiency; 2 minutes idle","90% efficiency; 18 minutes idle","72% efficiency; 5 minutes idle"],"Efficiency = 18 ÷ (4 × 5) = 90%. Idle time = 4 × 5 − 18 = 2 minutes per cycle.");
+
+/* Week 10 SCM */
+Q("om","om10","e","In a supply chain, what does 'upstream' refer to?","Suppliers and inputs",["Distribution and customers","Only retailers","Finished goods returns"],"Upstream is the supplier side; downstream is distribution and customers.");
+Q("om","om10","e","Supply chain management coordinates the flow of which three things?","Materials, information and money",["Labor, rent and taxes","Forecasts, schedules and overtime","Products, patents and profits"],"SCM coordinates materials, information and money across the network.");
+Q("om","om10","m","Retail sales rise from 100 to 110 units, but the retailer orders 130 and the distributor orders 160. Which phenomenon is this?","Bullwhip effect",["Comparative advantage","Cross-docking","Vertical integration"],"Small demand changes become larger order swings upstream.");
+Q("om","om10","m","Which action most directly reduces the bullwhip effect?","Sharing actual sales information with upstream partners",["Ordering in larger batches","Running more frequent promotions","Updating forecasts independently at each stage"],"Poor information sharing, batching, promotions and forecast updates all amplify the effect.");
+Q("om","om10","m","Which statement describes comparative advantage?","Producing at a lower opportunity cost",["Producing with fewer resources than anyone else","Owning upstream suppliers","Buying only from one supplier"],"Absolute advantage is about fewer resources; comparative advantage is about lower opportunity cost.");
+Q("om","om10","m","Why is choosing a supplier on price alone a weak approach?","Quality, delivery reliability, capacity, flexibility and risk also matter",["Price is never relevant","Suppliers cannot be compared","Only capacity matters"],"Supplier selection compares several criteria, not price alone.");
+Q("om","om10","h","Country X produces both wine and cloth with fewer resources than Country Y, yet trade can still benefit both. Which concept explains this?","Comparative advantage",["Absolute advantage","The bullwhip effect","Single sourcing"],"Even a country with an absolute advantage in both goods gains by specializing where its opportunity cost is lower.");
+Q("om","om10","h","A firm wants to reduce dependence on one supplier and accepts extra coordination work. Which approach fits?","Multiple sourcing",["Single sourcing","Vertical integration of customers","Cross-docking"],"Several suppliers reduce dependence but add coordination effort.");
+Q("om","om10","h","Which combination best builds supply chain resilience?","Backup suppliers, safety stock and visibility",["Single sourcing and minimal stock","Order batching and promotions","Lower prices and longer lead times"],"Resilience is the ability to prepare for, respond to and recover from disruption.");
+
+/* Week 11 Outsourcing and logistics */
+Q("om","om11","e","What does offshoring mean?","Moving an activity to another country",["Hiring a temporary worker","Buying from a local supplier","Storing goods before delivery"],"Offshoring is about location. It can be done internally or outsourced.");
+Q("om","om11","e","Which transport mode generally suits heavy international cargo?","Sea",["Air","Pipeline","Road only"],"Sea suits heavy international cargo; air is fast but often expensive.");
+Q("om","om11","m","What does reverse logistics handle?","Returns, repair and recycling",["Inbound raw materials","Deliveries to customers","Supplier contracts"],"Inbound brings inputs in, outbound delivers goods, reverse handles returns and recycling.");
+Q("om","om11","m","What is cross-docking?","Transferring incoming goods to outgoing transport with little storage",["Storing goods for months before use","Moving a plant overseas","Combining road and rail in one shipment"],"Cross-docking minimizes storage time.");
+Q("om","om11","m","Making a component costs $3,000 fixed plus $5 per unit. Buying costs $11 per unit with no fixed cost. At what quantity do the options cost the same?","500 units",["300 units","600 units","1,000 units"],"3,000 + 5Q = 11Q, so 6Q = 3,000 and Q = 500.");
+Q("om","om11","h","Using the same costs (make: $3,000 + $5 per unit; buy: $11 per unit), how much does making save at 800 units?","$1,800",["$800","$3,000","$4,000"],"Make = 3,000 + 4,000 = $7,000. Buy = 8,800. Savings = $1,800.");
+Q("om","om11","h","Which statement about outsourcing and offshoring is correct?","They are not identical; offshoring can be performed internally or outsourced",["They mean exactly the same thing","Offshoring always means outsourcing","Outsourcing always moves work abroad"],"One is about who does the work, the other about where it is done.");
+Q("om","om11","h","A firm is deciding whether to outsource a capability central to its competitive advantage. What should it weigh besides cost?","Strategic importance as a core competency",["Only the supplier's price","Nothing, since cost decides","Only transport mode"],"Outsourcing decisions should consider strategic importance as well as cost.");
+Q("om","om11","h","Carrier A averages 5 days but varies widely. Carrier B averages 6 days and is very reliable. What does the lead-time guidance suggest?","Reliability matters as well as average speed, so B may be preferable",["A is always better because it is faster","Variability is irrelevant","Only air carriers should be considered"],"Unreliable lead time forces extra safety stock and disrupts plans.");
+
+/* Week 12 Inventory */
+Q("om","om12","e","Which formula gives the Economic Order Quantity?","√(2DS/H)",["√(DH/2S)","2DS/H","√(2HS/D)"],"EOQ = √(2DS/H), with D annual demand, S ordering cost and H annual holding cost per unit.");
+Q("om","om12","e","ABC analysis classifies items by what?","Annual usage value (annual demand × unit cost)",["Physical size","Lead time only","Supplier location"],"A items get the closest control, C items the simplest.");
+Q("om","om12","m","D = 2,400 units per year, S = $50 per order, H = $6 per unit per year. What is the EOQ?","200 units",["100 units","240 units","400 units"],"√(2 × 2,400 × 50 ÷ 6) = √40,000 = 200.");
+Q("om","om12","m","Daily demand is 6 units, lead time is 5 days and safety stock is 12 units. What is the reorder point?","42 units",["30 units","12 units","72 units"],"ROP = 6 × 5 + 12 = 42.");
+Q("om","om12","m","Cost of goods sold is $84,000 and average inventory is $12,000. What is inventory turnover?","7 times per year",["0.14 times per year","12 times per year","72 times per year"],"Turnover = COGS ÷ average inventory = 84,000 ÷ 12,000 = 7.");
+Q("om","om12","m","Item A: 500 units a year at $40. Item B: 5,000 units a year at $1. Which item deserves closer control?","Item A, with annual usage value of $20,000",["Item B, because volume is higher","Both equally","Neither, since both are C items"],"A = 500 × 40 = $20,000; B = 5,000 × 1 = $5,000. Value, not volume, drives ABC.");
+Q("om","om12","h","With D = 2,400, S = $50 and H = $6, what is the total annual ordering plus holding cost at the EOQ?","$1,200",["$600","$1,500","$2,400"],"Q = 200: ordering = 12 × 50 = $600; holding = (200 ÷ 2) × 6 = $600. Total = $1,200.");
+Q("om","om12","h","Using the same data, what is the total ordering plus holding cost if the firm orders 100 units at a time?","$1,500",["$1,200","$900","$1,800"],"Ordering = 24 × 50 = $1,200; holding = 50 × 6 = $300. Total = $1,500.");
+Q("om","om12","h","Which of these is NOT an assumption of the basic EOQ model?","Quantity discounts are available",["Demand is known and steady","Replenishment is immediate","No shortages occur"],"The basic model assumes no quantity discounts, constant costs and no shortages.");
+Q("om","om12","h","Demand rises from 5 to 9 shirts a day. Lead time is 4 days and safety stock is 10. What is the new reorder point?","46 shirts",["36 shirts","40 shirts","56 shirts"],"ROP = 9 × 4 + 10 = 46.");
+
+/* Week 13 JIT and lean */
+Q("om","om13","e","What does muda mean in lean thinking?","Waste",["Continuous improvement","A visual signal","Quality inspection"],"Muda covers overproduction, waiting, transport, overprocessing, excess inventory, motion and defects.");
+Q("om","om13","e","Which list gives the correct 5S steps?","Sort, set in order, shine, standardize, sustain",["Plan, do, check, act, repeat","Sort, store, ship, sell, scale","Select, simplify, speed, stabilize, secure"],"5S builds an organized workplace.");
+Q("om","om13","e","What does kaizen mean?","Continuous improvement through repeated small changes",["One-time radical redesign","Stopping the line for inspection","Producing from forecasts"],"Kaizen is small, repeated improvement.");
+Q("om","om13","m","In a pull system, what triggers production or replenishment?","Actual downstream consumption",["A long-range forecast","The supplier's schedule","Management's weekly plan"],"Push systems follow forecasts or schedules; pull systems follow actual use.");
+Q("om","om13","m","What is jidoka in the Toyota Production System?","Building in quality and stopping when abnormalities occur",["Producing just before the due date","Moving materials by sea","Ordering in large batches"],"JIT and jidoka are the two pillars of TPS.");
+Q("om","om13","m","Demand is 60 units/hour, replenishment lead time is 1.5 hours, safety factor is 20% and each container holds 30 units. How many kanban containers are needed?","4",["3","3.6","5"],"60 × 1.5 × 1.20 ÷ 30 = 3.6, rounded up to 4.");
+Q("om","om13","h","Which statement about lean is correct?","It creates customer value while reducing waste and improving flow",["It simply means cutting staff","It means holding large safety stock","It ignores quality"],"Lean is not simply cutting staff or costs.");
+Q("om","om13","h","Which of these is NOT one of the classic wastes (muda)?","Continuous improvement",["Excess inventory","Unnecessary motion","Waiting"],"Continuous improvement is a lean tool, not a waste.");
+Q("om","om13","h","Why can very low stock in a kanban or JIT system increase disruption risk?","There is little buffer, so reliable suppliers and stable processes are essential",["Kanban requires large safety stock","Low stock hides defects forever","Pull systems cannot signal replenishment"],"JIT exposes problems, which means weak suppliers or processes quickly stop the flow.");
+
+/* Week 14 Aggregate planning and S&OP */
+Q("om","om14","e","Which strategy adjusts output or capacity to follow changing demand?","Chase strategy",["Level strategy","Backorder strategy","Fixed-lot strategy"],"Level strategy keeps output or workforce relatively stable instead.");
+Q("om","om14","e","Aggregate planning is typically what kind of planning horizon?","Medium-term, often 3 to 18 months",["Daily","Within one shift","Over 10 years"],"It plans overall output, workforce and capacity.");
+Q("om","om14","m","Which of the following is a capacity option?","Overtime",["Discounts","Reservations","Backorders"],"Capacity options include overtime, temporary workers, subcontracting, hiring and schedule changes. The others are demand options.");
+Q("om","om14","m","What is a relevant cost?","A future cost that differs between alternatives",["Any past cost","A cost identical in all alternatives","A sunk cost"],"Only differing future costs should affect the decision.");
+Q("om","om14","m","What does disaggregation do?","Converts an overall plan into detailed schedules",["Combines products into one family","Forecasts annual demand","Reduces the workforce"],"The master production schedule is a detailed result of disaggregation.");
+Q("om","om14","h","Monthly demand is 400, 550 and 600 units. Level production is 500 per month and starting inventory is 0. What is the inventory balance at the end of month 3?","−50 units (unmet demand if backorders are allowed)",["0 units","+50 units","+100 units"],"Ending inventory = 0 + 1,500 − 1,550 = −50.");
+Q("om","om14","h","Regular capacity is 500 hours and month 3 demand is 640 hours. Overtime is limited to 100 hours at $10 per hour; freelance work costs $18 per hour. What is the extra cost?","$1,720",["$1,000","$1,400","$2,520"],"100 × 10 + 40 × 18 = 1,000 + 720 = $1,720.");
+Q("om","om14","h","Committed hours are 700, maximum capacity is 750 and a new request asks for 90 hours. What is the gap?","40 hours",["10 hours","50 hours","90 hours"],"Total demand = 790. Gap = 790 − 750 = 40 hours.");
+Q("om","om14","h","In a Sales and Operations Planning (S&OP) cycle, what does finance do?","Evaluates costs and financial effects of the plan",["Checks only customer demand","Checks only plant capacity","Decides the final plan alone"],"Sales checks demand, operations checks capacity, finance evaluates cost, and leaders resolve gaps.");
+
+/* Week 15 MRP and ERP */
+Q("om","om15","e","What is dependent demand?","Demand for components calculated from the planned production of parent items",["Demand for finished goods set by customers","Demand that cannot be predicted","Demand for MRO supplies only"],"MRP is used for dependent demand; independent demand comes from customers or forecasts.");
+Q("om","om15","e","Which three inputs does MRP use?","MPS, Bill of Materials, inventory records",["Forecast, price list, payroll","EOQ, kanban cards, 5S audit","Layout, cycle time, takt time"],"MRP uses the production schedule, product structure and inventory data.");
+Q("om","om15","m","The MPS calls for 200 jackets in week 5. Each jacket needs 4 buttons and 150 buttons are on hand, with no other demand, receipts or safety stock. What is the net requirement?","650 buttons",["800 buttons","150 buttons","950 buttons"],"Gross = 200 × 4 = 800. Net = 800 − 150 = 650.");
+Q("om","om15","m","A component is needed in week 6 and its lead time is 2 weeks. When is the planned order released (lot-for-lot)?","Week 4",["Week 6","Week 5","Week 8"],"Release = need week minus lead time = 6 − 2 = week 4.");
+Q("om","om15","m","What does lot-for-lot ordering mean?","Ordering exactly the net requirement for each period",["Ordering in predetermined fixed batches","Ordering once per year","Ordering the EOQ every time"],"Fixed lot size uses predetermined batches instead.");
+Q("om","om15","h","Gross requirement is 500 units, on-hand stock is 120, a scheduled receipt is 80 and 20 units of safety stock are required. What is the net requirement?","320 units",["300 units","380 units","340 units"],"Net = 500 − 120 − 80 + 20 = 320.");
+Q("om","om15","h","How do ERP and MRP differ?","ERP integrates information across functions; MRP calculates component needs",["They are identical","MRP covers HR and finance; ERP covers only components","ERP only calculates order dates"],"A sales order can update ERP data shared with production, purchasing and finance, while MRP works out the components.");
+Q("om","om15","h","What does closed-loop MRP add?","Capacity checks and feedback from actual operations",["A bill of materials","Lot-for-lot ordering","Forecasts of independent demand"],"It lets plans be revised when operations differ from plan.");
+
+/* ======================= OB ======================= */
+
+/* Week 9 Group behavior */
+Q("ob","ob9a","e","What is a formal group?","A group created by the organization to perform assigned work",["A group formed through friendship","A group with no leader","Any group of three or more"],"Informal groups develop naturally through social relationships or shared interests.");
+Q("ob","ob9a","e","Which are the stages of group development in order?","Forming, storming, norming, performing, adjourning",["Storming, forming, performing, norming, adjourning","Forming, norming, storming, performing, adjourning","Performing, forming, storming, norming, adjourning"],"Not every group follows these stages in order.");
+Q("ob","ob9a","m","A member contributes less because others will do the work. What is this?","Social loafing",["Groupthink","Role conflict","Cohesion"],"Social loafing is reduced effort in a group compared with working alone.");
+Q("ob","ob9a","m","A student group agrees with its leader without checking facts. What is the likely problem?","Groupthink",["Social loafing","Relationship conflict","Role ambiguity"],"Groupthink is pressure for agreement that discourages critical evaluation.");
+Q("ob","ob9a","m","What are norms?","Shared standards of acceptable behavior within a group",["Official job titles","The social rank of a person","Written company rules only"],"Status is social rank; roles are expected behaviors of a position.");
+Q("ob","ob9a","h","An employee's manager expects long hours but the employee's team expects him to leave on time. Which concept applies?","Role conflict",["Social loafing","Cohesion","Adjourning"],"Role conflict means incompatible expectations placed on the same person.");
+Q("ob","ob9a","h","Members strongly want to remain in the group and feel connected. Which concept describes this?","Cohesion",["Status","Norming","Groupthink"],"Cohesion is the degree to which members feel connected and want to stay.");
+
+/* Week 9 Teams */
+Q("ob","ob9b","e","How does a work team differ from a work group?","Team members coordinate effort and share responsibility for a collective result",["Team members mainly share information","Teams never have a leader","Teams are always virtual"],"In a work group, members mainly share information and support individual performance.");
+Q("ob","ob9b","e","Which team has members from different departments or areas of expertise?","Cross-functional team",["Self-managed team","Problem-solving team","Virtual team"],"A translation project with translator, editor and project manager is an example.");
+Q("ob","ob9b","m","What is psychological safety?","A shared belief that members can ask questions and admit mistakes without humiliation",["Physical security at work","Guaranteed job tenure","Freedom from all conflict"],"It lets members speak up.");
+Q("ob","ob9b","m","Which team takes responsibility for organizing much of its own work?","Self-managed team",["Problem-solving team","Work group","Virtual team"],"Problem-solving teams only discuss improvements.");
+Q("ob","ob9b","h","Team members coordinate and the result is better than separate individual efforts could produce. What is this?","Positive synergy",["Social loafing","Role overload","Filtering"],"Positive synergy means the whole exceeds the sum of individual contributions.");
+Q("ob","ob9b","h","Which pair correctly matches a team effectiveness factor with an example?","Team composition: the mix of skills, personalities and roles",["Team processes: the size of the office","Psychological safety: the number of members","Team composition: the number of meetings"],"Team processes are planning, communication, coordination and conflict management.");
+
+/* Week 10 Communication */
+Q("ob","ob10","e","What is encoding?","Turning an idea into words, signs or symbols",["Interpreting a received message","The medium of transmission","A response checking understanding"],"Decoding is interpreting the received message.");
+Q("ob","ob10","e","Information moving from employees to managers is called what?","Upward communication",["Downward communication","Lateral communication","Grapevine"],"Lateral communication occurs between people at similar levels.");
+Q("ob","ob10","m","A manager deliberately softens bad news so it sounds more favorable. What is this?","Filtering",["Selective perception","Information overload","Active listening"],"Selective perception is interpreting messages by one's expectations.");
+Q("ob","ob10","m","What is channel richness?","The ability of a channel to carry multiple cues and allow rapid feedback",["The cost of the channel","The number of recipients","The length of the message"],"A face-to-face conversation is richer than a memo.");
+Q("ob","ob10","m","What is noise in communication?","Anything that interferes with communication",["A loud argument only","Feedback from the receiver","The sender's identity"],"Noise can occur at any stage of the process.");
+Q("ob","ob10","h","An unclear email causes a missed deadline. Which response best reduces future misunderstanding?","A short call plus written confirmation",["Sending longer emails to everyone","Removing all feedback","Using the grapevine"],"Richer channels with confirmation help check understanding.");
+Q("ob","ob10","h","An employee receives more messages daily than she can process effectively. Which barrier is this?","Information overload",["Filtering","Selective perception","Encoding error"],"Information overload reduces the quality of communication.");
+Q("ob","ob10","h","Which behavior is part of active listening?","Paying attention, asking clarifying questions and checking understanding",["Interrupting to give advice","Planning a reply while the other speaks","Avoiding eye contact"],"Active listening involves attention, clarification and confirmation.");
+
+/* Week 11 Leadership */
+Q("ob","ob11","e","How is leadership defined?","The ability to influence a group toward achieving a vision or goals",["Holding a senior position","Managing budgets","Enforcing rules"],"Leadership is about influence, not simply holding a position.");
+Q("ob","ob11","e","Which approach examines what leaders do, including task- and relationship-focused behavior?","Behavioral approach",["Trait approach","Contingency approach","Servant approach"],"The trait approach looks at personal characteristics instead.");
+Q("ob","ob11","m","A manager defines roles, tasks and performance expectations. Which behavior is this?","Initiating structure",["Consideration","Idealized influence","Individualized consideration"],"Consideration is showing concern, respect and support.");
+Q("ob","ob11","m","A manager offers a bonus for hitting a target. Which style is this?","Transactional leadership",["Transformational leadership","Servant leadership","Authentic leadership"],"Transactional leadership manages through exchanges, rewards and corrective action.");
+Q("ob","ob11","m","The Fiedler model matches a leader's style to which three situational factors?","Leader-member relations, task structure and position power",["Trust, age and tenure","Readiness, motivation and ability","Culture, structure and strategy"],"Fiedler treats leadership style as relatively stable.");
+Q("ob","ob11","h","A leader communicates a meaningful and motivating vision. Which of the four I's is this?","Inspirational motivation",["Idealized influence","Intellectual stimulation","Individualized consideration"],"Idealized influence is role modelling; intellectual stimulation encourages new ideas; individualized consideration supports each follower.");
+Q("ob","ob11","h","A leader prioritizes followers' growth and needs above her own. Which style is this?","Servant leadership",["Transactional leadership","Ethical leadership only","Situational leadership"],"Servant leadership puts followers' growth first.");
+Q("ob","ob11","h","A leader adjusts directive and supportive behavior to followers' readiness for a task. Which model is this?","Situational leadership",["Fiedler model","Trait approach","Authentic leadership"],"Fiedler's model assumes a stable style; situational leadership flexes with follower readiness.");
+
+/* Week 12 Power and politics */
+Q("ob","ob12","e","Which power is based on an official position or authority?","Legitimate power",["Reward power","Expert power","Referent power"],"Legitimate power comes from formal position.");
+Q("ob","ob12","e","Which power is based on admiration, identification or respect?","Referent power",["Coercive power","Legitimate power","Reward power"],"Expert power is based on valuable knowledge or skills.");
+Q("ob","ob12","m","A specialist with rare technical knowledge influences a director without a management title. Which power is this?","Expert power",["Legitimate power","Coercive power","Referent power"],"Expert power rests on valuable knowledge.");
+Q("ob","ob12","m","Which resources increase dependence?","Important, scarce and difficult to replace",["Plentiful and easily replaced","Unimportant but scarce","Cheap and common"],"The more a person depends on resources you control, the more power you have.");
+Q("ob","ob12","m","Using evidence and logical arguments is which influence tactic?","Rational persuasion",["Pressure","Exchange","Personal appeal"],"Inspirational appeal connects a request to values.");
+Q("ob","ob12","h","A manager offers a benefit in return for cooperation. Which tactic is this?","Exchange",["Coalition","Legitimacy tactic","Ingratiation"],"Exchange means offering a benefit in return.");
+Q("ob","ob12","h","An employee praises a supervisor to gain favorable treatment. Which tactic is this?","Ingratiation",["Consultation","Rational persuasion","Pressure"],"Ingratiation uses praise or friendliness.");
+Q("ob","ob12","h","A manager hires a close friend over a stronger candidate. Which concepts apply?","Favoritism and possibly a conflict of interest",["Impression management only","Rational persuasion","Referent power only"],"Favoritism is unfair preference; a conflict of interest is a personal interest that may interfere with impartial judgment.");
+
+/* Week 13 Conflict management */
+Q("ob","ob13a","e","What does conflict begin with?","One party perceiving that another has negatively affected, or may affect, something important to it",["A formal complaint","Open fighting","A change of manager"],"It is a process that begins with perception.");
+Q("ob","ob13a","e","Which conflict is a disagreement about how work and responsibilities should be organized?","Process conflict",["Task conflict","Relationship conflict","Intrapersonal conflict"],"Task conflict concerns content or goals; relationship conflict is personal tension.");
+Q("ob","ob13a","m","Which list gives the sources of conflict?","Communication problems, organizational structure, personal variables",["Culture, climate, strategy","Power, politics, pay","Status, norms, roles"],"Structure includes scarce resources and incompatible goals.");
+Q("ob","ob13a","m","What is functional conflict?","Conflict that supports group goals or improves performance",["Conflict within one person","Conflict that harms the group","Conflict between groups only"],"Dysfunctional conflict harms group goals or performance.");
+Q("ob","ob13a","m","Which is the correct order of the conflict process?","Potential opposition, cognition and personalization, intentions, behavior, outcomes",["Intentions, behavior, opposition, cognition, outcomes","Behavior, outcomes, opposition, intentions, cognition","Cognition, opposition, outcomes, intentions, behavior"],"Perceived conflict arises at cognition; felt conflict involves emotional involvement.");
+Q("ob","ob13a","h","Two departments need the same specialist at the same time, and later they begin insulting each other. What happened?","Structural conflict turned into relationship conflict",["Task conflict turned into functional conflict","Process conflict turned into groupthink","Interpersonal conflict turned into role conflict"],"The shortage is structural; the personal insults add relationship conflict.");
+Q("ob","ob13a","h","A manager becomes aware of a dispute and also feels anxious and angry about it. Which pair applies?","Perceived conflict and felt conflict",["Task conflict and process conflict","Escalation and de-escalation","Functional and dysfunctional conflict"],"Perceived is awareness; felt is emotional involvement.");
+Q("ob","ob13a","h","Conflict between a person and her own conflicting goals is called what?","Intrapersonal conflict",["Interpersonal conflict","Intragroup conflict","Intergroup conflict"],"Intra- means within one person.");
+
+/* Week 13 Conflict styles and negotiation */
+Q("ob","ob13b","e","Which conflict style strongly pursues one's own concerns with little attention to the other party's?","Competing",["Accommodating","Avoiding","Collaborating"],"Accommodating gives priority to the other party.");
+Q("ob","ob13b","e","What is a BATNA?","The best available option if no agreement is reached",["The least favorable terms a party accepts","The outcome a party hopes for","A neutral third party"],"BATNA stands for Best Alternative to a Negotiated Agreement.");
+Q("ob","ob13b","m","Which style seeks a solution that satisfies important concerns of both parties?","Collaborating",["Compromising","Avoiding","Competing"],"Compromising means each side gives up something to reach a middle position.");
+Q("ob","ob13b","m","Which type of bargaining deals with a fixed amount of value where one side's gain reduces the other's share?","Distributive bargaining",["Integrative bargaining","Collaborative bargaining","Mediated bargaining"],"Integrative bargaining creates value by addressing different interests.");
+Q("ob","ob13b","m","What is the difference between a position and an interest?","A position is what a party says it wants; an interest is the underlying reason",["A position is the reason; an interest is the demand","They are identical","A position is the BATNA; an interest is the target point"],"Looking behind positions to interests allows value-creating agreements.");
+Q("ob","ob13b","h","A candidate accepts at least 5.5 million UZS and the employer can pay at most 6.5 million. What is the ZOPA?","5.5 to 6.5 million UZS",["Below 5.5 million UZS","Above 6.5 million UZS","Exactly 6 million UZS"],"The zone of possible agreement is the overlap between acceptable terms.");
+Q("ob","ob13b","h","What is the role of an arbitrator, compared with a mediator?","An arbitrator is authorized to decide; a mediator helps the parties reach their own agreement",["An arbitrator only listens; a mediator decides","Both always decide the outcome","Both are party representatives"],"Mediators are neutral facilitators; arbitrators decide under agreed or applicable rules.");
+Q("ob","ob13b","h","In a salary negotiation the first number put on the table strongly influences the final figure. Which concept is this?","Anchoring",["Reservation point","Escalation","Filtering"],"Anchoring is the tendency for an initial number to influence later judgments.");
+Q("ob","ob13b","h","In the salary case, flexible hours are added to the discussion and both sides gain. Which approach is this?","Integrative bargaining",["Distributive bargaining","Avoiding","Arbitration"],"Adding a different interest creates additional value.");
+
+/* Week 14 Structure */
+Q("ob","ob14a","e","What is chain of command?","The line of authority showing who reports to whom",["The number of employees a manager supervises","Dividing work into tasks","Grouping jobs by function"],"Span of control is the number of employees directly supervised.");
+Q("ob","ob14a","e","Which structure combines two reporting dimensions, such as function and project?","Matrix structure",["Simple structure","Divisional structure","Functional structure"],"A translator reporting to a department manager and a project manager is an example.");
+Q("ob","ob14a","m","What does unity of command mean?","An employee should normally report to one supervisor",["Decisions are made centrally","Jobs are governed by written rules","Work is divided into tasks"],"A matrix structure deliberately breaks this principle.");
+Q("ob","ob14a","m","Which structure has few departments, wide spans of control and centralized authority?","Simple structure",["Matrix structure","Divisional structure","Functional structure"],"Simple structures are typical of small firms.");
+Q("ob","ob14a","m","What is formalization?","The degree to which jobs are governed by written rules and procedures",["Concentration of authority at the top","Grouping by product","Number of levels in the hierarchy"],"Centralization is about where decisions are made.");
+Q("ob","ob14a","h","Which description fits a mechanistic structure?","Formal, centralized and hierarchical",["Flexible and decentralized with few rigid rules","Relying heavily on external partners","Organized only around projects"],"Organic structures are more flexible and decentralized.");
+Q("ob","ob14a","h","A company groups employees into finance, marketing and production. Which structure and departmentalization is this?","Functional structure; grouping by function",["Divisional structure; grouping by product","Matrix structure; grouping by customer","Simple structure; grouping by geography"],"Functional structures group by specialized functions.");
+Q("ob","ob14a","h","A core organization relies heavily on external partners and digital coordination. What is it called?","Virtual organization",["Divisional structure","Mechanistic structure","Simple structure"],"Much of the work is done by outside partners.");
+
+/* Week 14 Culture */
+Q("ob","ob14b","e","What is organizational culture?","A system of shared meanings that distinguishes an organization from others",["The organization's written rules","The founder's biography","The company's financial plan"],"Culture shapes what employees consider normal, important and acceptable.");
+Q("ob","ob14b","e","Which of these is an artifact of culture?","Dress, office design and rituals",["Deeply held unconscious beliefs","Written values statements only","Annual profit"],"Artifacts are visible signs; basic assumptions are deeply held and often unconscious.");
+Q("ob","ob14b","m","What is a subculture?","Values or practices shared by a particular group within the organization",["The core values shared by most members","The company's ethical code","A new employee's expectations"],"The dominant culture holds the core values shared by most members.");
+Q("ob","ob14b","m","Through which means do employees learn culture?","Stories, rituals, material symbols and language",["Contracts and payroll only","Job descriptions only","Annual reports only"],"These are the main culture transmission channels.");
+Q("ob","ob14b","m","Which is the correct order of socialization stages?","Prearrival, encounter, metamorphosis",["Encounter, prearrival, metamorphosis","Metamorphosis, encounter, prearrival","Prearrival, metamorphosis, encounter"],"Newcomers first have expectations, then meet real organizational life, then adjust.");
+Q("ob","ob14b","h","A company claims to value innovation but punishes every failed experiment. What does this show?","Actual practices may contradict stated values",["The stated values define the culture","Strong culture always matches stated values","Artifacts are irrelevant"],"Culture is revealed by what people actually do and are rewarded for.");
+Q("ob","ob14b","h","How does organizational climate differ from culture?","Climate is shared perception of the current work environment and practices",["Climate means unconscious assumptions","Climate is only formal rules","They are identical"],"Culture is deeper shared meanings; climate is shared perception of the present environment.");
+Q("ob","ob14b","h","What defines a strong culture?","Core values are widely shared and strongly held",["There are many competing subcultures","Values are unwritten only","The founder is still present"],"Strength depends on how widely and intensely values are held.");
+
+/* Week 15 Change */
+Q("ob","ob15a","e","Which sequence describes Lewin's model?","Unfreezing, changing, refreezing",["Refreezing, changing, unfreezing","Planning, doing, checking","Urgency, vision, coalition"],"Unfreeze to prepare, change to introduce practices, refreeze to stabilize.");
+Q("ob","ob15a","e","What is a change agent?","A person who leads or supports change",["A resistant employee","A software update","A new competitor"],"Change agents can be managers, employees or outside consultants.");
+Q("ob","ob15a","m","Which is an example of individual resistance to change?","Concern about job security",["Established rules","Group norms","Threats to existing power"],"The others are organizational resistance.");
+Q("ob","ob15a","m","What does the first step of Kotter's approach ask for?","Create urgency",["Sustain progress","Generate short-term wins","Embed change in culture"],"Kotter starts with urgency and builds a guiding coalition.");
+Q("ob","ob15a","m","Which of these is a force for change?","Technology and competition",["Habit","Fear of losing influence","Uncertainty only"],"Forces include technology, competition, economic conditions, workforce changes and social trends.");
+Q("ob","ob15a","h","An agency introduces AI-assisted translation. Which actions most reduce resistance?","Training, clear quality standards and employee involvement",["Announcing the change without explanation","Removing all feedback","Punishing early complaints"],"Participation and communication reduce uncertainty.");
+Q("ob","ob15a","h","In Lewin's model, which step stabilizes the new practices?","Refreezing",["Unfreezing","Changing","Urgency"],"Refreezing makes the new practices permanent.");
+Q("ob","ob15a","h","What should good change communication explain?","Why change is needed, what will happen and how people will be supported",["Only the budget","Only the deadline","Only the technology used"],"Clear communication reduces fear and uncertainty.");
+
+/* Week 15 Stress */
+Q("ob","ob15b","e","What is a stressor?","A condition or demand that can create stress",["A response to pressure","A coping technique","An outcome of burnout"],"Stress is the response; the stressor is the cause.");
+Q("ob","ob15b","e","Which of these is a challenge stressor?","A demanding but manageable project",["Unclear rules","Unnecessary bureaucracy","Contradictory instructions"],"Challenge stressors offer opportunity; hindrance stressors obstruct progress.");
+Q("ob","ob15b","m","A worker is unsure what responsibilities she has. Which stressor is this?","Role ambiguity",["Role overload","Work-life conflict","Challenge stressor"],"Role overload means too many demands.");
+Q("ob","ob15b","m","Which set describes the dimensions of burnout?","Exhaustion, mental distance or cynicism, reduced professional efficacy",["Boredom, anger, low pay","Anxiety, noise, overtime","Overconfidence, haste, error"],"Burnout is an occupational phenomenon.");
+Q("ob","ob15b","m","Which is an example of individual coping?","Time management, rest, exercise and seeking support",["Increasing workload","Removing role clarity","Unnecessary bureaucracy"],"Organizations can also manage stress through work design.");
+Q("ob","ob15b","h","A worker receives urgent assignments from two managers without clear priorities. What best addresses the source?","Clarifying responsibilities and deadlines",["Telling the worker to relax","Adding more assignments","Offering a longer lunch only"],"Organizational stress management targets workload and role clarity.");
+Q("ob","ob15b","h","Which pair is organizational stress management?","Improving workload and role clarity",["Taking a vacation and exercising","Using personal time management","Seeking friends' advice"],"Individual coping is what the person does; organizational management changes the work.");
+Q("ob","ob15b","h","An employee cannot attend family events because of work demands. Which stressor is this?","Work-life conflict",["Role ambiguity","Challenge stressor","Role overload only"],"Work-life conflict means incompatible demands from work and personal life.");
+
+</script>
+<script>
+(function () {
+  const KEY = "finals-drill-v1";
+  const DIFF = { e: "Easy", m: "Medium", h: "Hard" };
+  const VIEWS = [["practice", "Practice"], ["performance", "Performance"], ["mistakes", "Mistake bank"], ["syllabus", "Syllabus & sources"]];
+  const USER = "EscanorArrrr";
+  const $ = (s) => document.querySelector(s);
+  const ICON = {
+    practice: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+    performance: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+    mistakes: '<svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3zM12 10v5M12 18h.01"/></svg>',
+    syllabus: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></svg>'
+  };
+  /* theme: follows the system until the button is used */
+  const TK = "finals-drill-theme", root = document.documentElement;
+  try { const t = localStorage.getItem(TK); if (t === "dark" || t === "light") root.setAttribute("data-theme", t); } catch (e) {}
+  const effTheme = () => root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function paintTheme() {
+    const dark = effTheme() === "dark";
+    $("#themebtn").innerHTML = (dark
+      ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light mode</span>'
+      : '<svg viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg><span>Dark mode</span>');
+    $("#themebtn").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  $("#themebtn").onclick = () => { const n = effTheme() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem(TK, n); } catch (e) {} paintTheme(); };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTheme);
+  paintTheme();
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+  /* ---------- storage ---------- */
+  const blank = () => ({ sessions: [], stats: { topic: {}, diff: {} }, mistakes: {}, cleared: 0, prefs: { diff: "mixed", topics: null, n: 10 } });
+  let store = { om: blank(), ob: blank(), subject: "om" };
+  try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); if (p && p.om && p.ob) store = p; } } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+  /* ---------- helpers ---------- */
+  const hash = (str) => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  BANK.forEach((q) => { q.id = q.s + "-" + hash(q.q); });
+  const BY_ID = Object.fromEntries(BANK.map((q) => [q.id, q]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const S = () => SUBJECTS[store.subject];
+  const D = () => store[store.subject];
+  const topicOf = (id) => S().topics.find((t) => t.id === id);
+  const poolFor = (topics, diff) => BANK.filter((q) => q.s === store.subject && topics.includes(q.t) && (diff === "mixed" || q.d === diff[0]));
+  const countFor = (tid, d) => BANK.filter((q) => q.t === tid && (!d || q.d === d)).length;
+  const bump = (obj, k, ok) => { const r = obj[k] || (obj[k] = [0, 0]); r[1]++; if (ok) r[0]++; };
+
+  let quiz = null; // active quiz
+  let mistakeFilter = "all";
+
+  /* ---------- shell ---------- */
+  function currentView() { const h = location.hash.slice(1); return VIEWS.some((v) => v[0] === h) ? h : "practice"; }
+  function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
+
+  function renderShell() {
+    document.documentElement.setAttribute("data-subject", store.subject);
+    $("#subjects").innerHTML = Object.entries(SUBJECTS).map(([k, s]) =>
+      `<button class="subj" data-s="${k}" aria-pressed="${store.subject === k}"><b>${s.short}</b><span>${s.name}</span></button>`).join("");
+    const open = Object.keys(D().mistakes).length;
+    const v = currentView();
+    $("#tabs").innerHTML = VIEWS.map(([k, n]) =>
+      `<button class="tab" data-v="${k}" ${v === k ? 'aria-current="page"' : ""}>${ICON[k]}<span>${n}</span>${k === "mistakes" && open ? `<span class="badge">${open}</span>` : ""}</button>`).join("");
+  }
+
+  document.addEventListener("click", (e) => {
+    const sb = e.target.closest("[data-s]");
+    if (sb && sb.classList.contains("subj")) { if (store.subject !== sb.dataset.s) { if (quiz) finishQuiz(true); store.subject = sb.dataset.s; mistakeFilter = "all"; save(); render(); } return; }
+    const tb = e.target.closest(".tab");
+    if (tb) { go(tb.dataset.v); }
+  });
+  window.addEventListener("hashchange", () => { if (quiz && currentView() !== "practice") finishQuiz(true); render(); });
+
+  function render() {
+    renderShell();
+    const v = currentView();
+    ({ practice: renderPractice, performance: renderPerformance, mistakes: renderMistakes, syllabus: renderSyllabus })[v]();
+  }
+
+  /* ---------- practice: setup ---------- */
+  function renderPractice() {
+    if (quiz) return quiz.done ? renderResult() : renderQuestion();
+    const d = D(), p = d.prefs, s = S();
+    if (!p.topics) p.topics = s.topics.map((t) => t.id);
+    p.topics = p.topics.filter((id) => s.topics.some((t) => t.id === id));
+    const pool = poolFor(p.topics, p.diff);
+    const n = Math.min(p.n === 0 ? pool.length : p.n, pool.length);
+    const tt = Object.values(d.stats.topic).reduce((x, [c, k]) => [x[0] + c, x[1] + k], [0, 0]);
+    $("#view").innerHTML = `
+    <section class="hero"><div><span class="label">Welcome back</span><h2>${USER}, ready to drill ${s.short}?</h2><p class="hint">${s.name}. Only ${s.short} questions appear here, never mixed with the other subject.</p></div>
+      <div class="mini"><div><span class="label">Accuracy</span><b>${tt[1] ? pct(tt[0], tt[1]) + "%" : "–"}</b></div><div><span class="label">Answered</span><b>${tt[1]}</b></div><div><span class="label">Mistakes</span><b>${Object.keys(d.mistakes).length}</b></div></div></section>
+    <div class="split"><section class="panel">
+      <h2>Build your test</h2>
+      <div><div class="label" style="margin-bottom:8px">Difficulty</div>
+        <div class="seg" id="diffs">${[["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["mixed", "Mixed"]].map(([k, n]) => `<button data-d="${k}" aria-pressed="${p.diff === k}">${n}</button>`).join("")}</div></div>
+      <div><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="label">Topics (${p.topics.length} of ${s.topics.length})</span>
+        <span class="row"><button class="btn ghost small" id="all">Select all</button><button class="btn ghost small" id="none">Clear</button></span></div>
+        <div class="topics">${s.topics.map((t) => `<label class="topic"><input type="checkbox" value="${t.id}" ${p.topics.includes(t.id) ? "checked" : ""}>
+          <span><b>${esc(t.title)}</b><small>Week ${t.week} · ${t.ch} · ${poolFor([t.id], p.diff).length} questions</small></span></label>`).join("")}</div></div>
+      <div><div class="label" style="margin-bottom:8px">Number of questions</div>
+        <div class="seg" id="ns">${[[5, "5"], [10, "10"], [20, "20"], [0, "All"]].map(([k, n]) => `<button data-n="${k}" aria-pressed="${p.n === k}">${n}</button>`).join("")}</div></div>
+    </section>
+    <aside class="panel sum"><span class="label">Your test</span><div class="big">${n}</div><p class="hint">${pool.length ? `questions, drawn from ${pool.length} that match` : "No questions match. Select at least one topic."}</p>
+      <dl><dt>Subject</dt><dd>${s.short}</dd><dt>Difficulty</dt><dd>${p.diff[0].toUpperCase() + p.diff.slice(1)}</dd><dt>Topics</dt><dd>${p.topics.length} of ${s.topics.length}</dd></dl>
+      <button class="btn" id="start" ${pool.length ? "" : "disabled"}>Start test</button></aside></div>`;
+    $("#diffs").onclick = (e) => { const b = e.target.closest("button"); if (b) { p.diff = b.dataset.d; save(); renderPractice(); } };
+    $("#ns").onclick = (e) => { const b = e.target.closest("button"); if (b) { p.n = +b.dataset.n; save(); renderPractice(); } };
+    $("#all").onclick = () => { p.topics = s.topics.map((t) => t.id); save(); renderPractice(); };
+    $("#none").onclick = () => { p.topics = []; save(); renderPractice(); };
+    document.querySelectorAll(".topic input").forEach((c) => c.onchange = () => {
+      p.topics = [...document.querySelectorAll(".topic input:checked")].map((x) => x.value); save(); renderPractice(); });
+    $("#start").onclick = () => startQuiz(shuffle(pool).slice(0, n), `${p.diff[0].toUpperCase() + p.diff.slice(1)} · ${p.topics.length} topic${p.topics.length === 1 ? "" : "s"}`, p.diff);
+  }
+
+  /* ---------- quiz ---------- */
+  function startQuiz(list, label, diff) {
+    quiz = { label, diff: diff || "mixed", i: 0, done: false, results: [],
+      items: list.map((q) => { const opts = shuffle(q.o.map((t, i) => ({ t, ok: i === 0 }))); return { q, opts, ci: opts.findIndex((o) => o.ok) }; }) };
+    if (currentView() !== "practice") go("practice"); else render();
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    const it = quiz.items[quiz.i], q = it.q, t = topicOf(q.t), answered = quiz.results[quiz.i];
+    $("#view").innerHTML = `
+    <section class="panel">
+      <div class="qhead"><span class="label">Question ${quiz.i + 1} of ${quiz.items.length}</span>
+        <span class="row" style="gap:6px"><span class="tag">${esc(t.title)}</span><span class="tag ${q.d}">${DIFF[q.d]}</span></span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${quiz.items.length}" aria-valuenow="${quiz.i + (answered ? 1 : 0)}"><i style="width:${((quiz.i + (answered ? 1 : 0)) / quiz.items.length) * 100}%"></i></div>
+      <h2 class="qtext">${esc(q.q)}</h2>
+      <div class="opts" id="opts">${it.opts.map((o, i) => {
+        let cls = "opt";
+        if (answered) cls += i === it.ci ? " right" : i === answered.pick ? " wrong" : " dim";
+        return `<button class="${cls}" data-i="${i}" ${answered ? "disabled" : ""}><kbd>${"ABCD"[i]}</kbd><span>${esc(o.t)}</span></button>`; }).join("")}</div>
+      ${answered ? `<div class="fb ${answered.ok ? "ok" : "no"}" role="status"><b>${answered.ok ? "Correct" : "Not quite. The answer is " + "ABCD"[it.ci]}</b>${esc(q.x)}</div>` : ""}
+      <div class="row" style="justify-content:space-between"><button class="btn ghost small" id="end">End test</button>
+        ${answered ? `<button class="btn" id="next">${quiz.i + 1 === quiz.items.length ? "See results" : "Next question"}</button>` : `<span class="hint">Press A to D, or tap an answer.</span>`}</div>
+    </section>`;
+    $("#opts").onclick = (e) => { const b = e.target.closest(".opt"); if (b && !answered) answer(+b.dataset.i); };
+    $("#end").onclick = () => finishQuiz(false);
+    const nx = $("#next"); if (nx) { nx.onclick = () => { if (quiz.i + 1 === quiz.items.length) finishQuiz(false); else { quiz.i++; renderQuestion(); } }; nx.focus({ preventScroll: true }); }
+  }
+
+  function answer(pick) {
+    const it = quiz.items[quiz.i], q = it.q, ok = pick === it.ci, d = D();
+    quiz.results[quiz.i] = { pick, ok };
+    bump(d.stats.topic, q.t, ok); bump(d.stats.diff, q.d, ok);
+    if (ok) { if (d.mistakes[q.id]) { delete d.mistakes[q.id]; d.cleared++; } }
+    else { const m = d.mistakes[q.id] || { n: 0 }; m.n++; m.t = Date.now(); m.pick = it.opts[pick].t; d.mistakes[q.id] = m; }
+    save(); renderShell(); renderQuestion();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!quiz || quiz.done || quiz.results[quiz.i] || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase(), i = "abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k);
+    if (i >= 0 && i < quiz.items[quiz.i].opts.length) answer(i);
+  });
+
+  function finishQuiz(silent) {
+    const answered = quiz.results.filter(Boolean);
+    if (answered.length) {
+      const byTopic = {};
+      quiz.items.forEach((it, i) => { const r = quiz.results[i]; if (r) bump(byTopic, it.q.t, r.ok); });
+      D().sessions.unshift({ t: Date.now(), label: quiz.label, total: answered.length, correct: answered.filter((r) => r.ok).length, byTopic });
+      D().sessions = D().sessions.slice(0, 50); save();
+    }
+    if (silent || !answered.length) { quiz = null; renderShell(); if (!silent) render(); return; }
+    quiz.done = true; renderShell(); renderResult();
+  }
+
+  function renderResult() {
+    const answered = quiz.items.map((it, i) => ({ it, r: quiz.results[i] })).filter((x) => x.r);
+    const c = answered.filter((x) => x.r.ok).length, tot = answered.length, p = pct(c, tot);
+    const missed = answered.filter((x) => !x.r.ok);
+    const byTopic = {}; answered.forEach((x) => bump(byTopic, x.it.q.t, x.r.ok));
+    const msg = p >= 85 ? "Strong result." : p >= 60 ? "Solid base. Review the misses below." : "Keep going. The mistake bank has what to fix.";
+    $("#view").innerHTML = `
+    <section class="panel">
+      <div class="label">Test finished · ${esc(quiz.label)}</div>
+      <div class="row" style="gap:20px"><div class="big">${p}%</div><div><h2>${c} of ${tot} correct</h2><p class="hint">${msg}</p></div></div>
+      <div>${Object.entries(byTopic).map(([id, [a, b]]) => `<div class="meter"><div class="name">${esc(topicOf(id).title)}</div><div class="track"><i style="width:${pct(a, b)}%"></i></div><div class="num">${a}/${b}</div></div>`).join("")}</div>
+      <div class="row"><button class="btn" id="again">New test</button>
+        ${missed.length ? `<button class="btn ghost" id="retry">Retry ${missed.length} missed</button>` : ""}
+        <button class="btn ghost" id="mb">Open mistake bank</button></div>
+    </section>
+    ${missed.length ? `<section class="panel"><h2>What you missed</h2>${missed.map((x) => `<div class="mcard"><div class="row" style="gap:6px"><span class="tag">${esc(topicOf(x.it.q.t).title)}</span><span class="tag ${x.it.q.d}">${DIFF[x.it.q.d]}</span></div>
+      <p><b>${esc(x.it.q.q)}</b></p><p class="you">You chose: ${esc(x.it.opts[x.r.pick].t)}</p><p class="ans">Correct: ${esc(x.it.q.o[0])}</p><p class="hint">${esc(x.it.q.x)}</p></div>`).join("")}</section>` : ""}`;
+    $("#again").onclick = () => { quiz = null; render(); };
+    $("#mb").onclick = () => { quiz = null; go("mistakes"); };
+    const r = $("#retry"); if (r) r.onclick = () => startQuiz(shuffle(missed.map((x) => x.it.q)), "Retry of missed questions", "mixed");
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- performance ---------- */
+  function renderPerformance() {
+    const d = D(), s = S();
+    const tt = Object.values(d.stats.topic).reduce((a, [c, n]) => [a[0] + c, a[1] + n], [0, 0]);
+    $("#view").innerHTML = `
+    <div class="wrap" style="gap:16px">
+      <div class="stats">
+        <div class="stat"><span class="label">Accuracy</span><b>${tt[1] ? pct(tt[0], tt[1]) + "%" : "–"}</b></div>
+        <div class="stat"><span class="label">Answered</span><b>${tt[1]}</b></div>
+        <div class="stat"><span class="label">Tests taken</span><b>${d.sessions.length}</b></div>
+        <div class="stat"><span class="label">Open mistakes</span><b>${Object.keys(d.mistakes).length}</b></div>
+      </div>
+      <section class="panel"><h2>${s.short} accuracy by topic</h2>
+        <div>${s.topics.map((t) => { const r = d.stats.topic[t.id]; return `<div class="meter"><div class="name">${esc(t.title)}<small>Week ${t.week}</small></div><div class="track"><i style="width:${r ? pct(r[0], r[1]) : 0}%"></i></div><div class="num">${r ? pct(r[0], r[1]) + "% · " + r[1] : "not tried"}</div></div>`; }).join("")}</div></section>
+      <section class="panel"><h2>Accuracy by difficulty</h2>
+        <div>${["e", "m", "h"].map((k) => { const r = d.stats.diff[k]; return `<div class="meter"><div class="name">${DIFF[k]}</div><div class="track"><i style="width:${r ? pct(r[0], r[1]) : 0}%"></i></div><div class="num">${r ? pct(r[0], r[1]) + "% · " + r[1] : "not tried"}</div></div>`; }).join("")}</div></section>
+      <section class="panel"><h2>Recent tests</h2>
+        ${d.sessions.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Setup</th><th>Score</th><th>%</th></tr></thead><tbody>${d.sessions.slice(0, 12).map((x) => `<tr><td>${new Date(x.t).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</td><td>${esc(x.label)}</td><td>${x.correct}/${x.total}</td><td>${pct(x.correct, x.total)}%</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">No ${s.short} tests yet. Finish one in Practice and it appears here.</p>`}</section>
+      <div class="row"><button class="btn ghost small" id="reset">Reset ${s.short} progress</button><span id="rs"></span></div>
+    </div>`;
+    $("#reset").onclick = () => {
+      $("#rs").innerHTML = `<span class="hint">This clears all ${s.short} results and mistakes. </span><button class="btn small" id="yes" style="background:var(--bad);color:#fff">Yes, reset</button> <button class="btn ghost small" id="no">Cancel</button>`;
+      $("#yes").onclick = () => { store[store.subject] = blank(); save(); render(); };
+      $("#no").onclick = () => { $("#rs").innerHTML = ""; };
+    };
+  }
+
+  /* ---------- mistake bank ---------- */
+  function renderMistakes() {
+    const d = D(), s = S();
+    const all = Object.entries(d.mistakes).map(([id, m]) => ({ q: BY_ID[id], m })).filter((x) => x.q).sort((a, b) => b.m.t - a.m.t);
+    const list = mistakeFilter === "all" ? all : all.filter((x) => x.q.t === mistakeFilter);
+    $("#view").innerHTML = `
+    <section class="panel">
+      <div><h2>${s.short} mistake bank</h2><p class="hint">Every question you get wrong lands here. Answer it correctly once and it leaves the bank. ${d.cleared ? `You have cleared ${d.cleared} so far.` : ""}</p></div>
+      <div class="row"><select id="mf" aria-label="Filter by topic"><option value="all">All topics (${all.length})</option>${s.topics.map((t) => { const n = all.filter((x) => x.q.t === t.id).length; return n ? `<option value="${t.id}" ${mistakeFilter === t.id ? "selected" : ""}>${esc(t.title)} (${n})</option>` : ""; }).join("")}</select>
+        <button class="btn" id="drill" ${list.length ? "" : "disabled"}>Practice these ${list.length}</button></div>
+      ${list.length ? list.map((x) => `<div class="mcard"><div class="row" style="gap:6px"><span class="tag">${esc(topicOf(x.q.t).title)}</span><span class="tag ${x.q.d}">${DIFF[x.q.d]}</span><span class="tag">Missed ${x.m.n}×</span></div>
+        <p><b>${esc(x.q.q)}</b></p><p class="you">You chose: ${esc(x.m.pick)}</p><p class="ans">Correct: ${esc(x.q.o[0])}</p><p class="hint">${esc(x.q.x)}</p>
+        <div><button class="btn ghost small" data-rm="${x.q.id}">Mark as learned</button></div></div>`).join("") : `<p class="empty">${all.length ? "No mistakes in this topic." : "Nothing here yet. Wrong answers will be collected for you."}</p>`}
+    </section>`;
+    $("#mf").onchange = (e) => { mistakeFilter = e.target.value; renderMistakes(); };
+    $("#drill").onclick = () => startQuiz(shuffle(list.map((x) => x.q)), "Mistake drill", "mixed");
+    document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { delete d.mistakes[b.dataset.rm]; d.cleared++; save(); render(); });
+  }
+
+  /* ---------- syllabus ---------- */
+  function renderSyllabus() {
+    const s = S(), d = D();
+    $("#view").innerHTML = `
+    <section class="panel">
+      <div><h2>${s.name}: syllabus</h2><p class="hint">Final examination coverage is Weeks 9 to 15. Questions here cover those weeks only.</p></div>
+      <div class="note">Weeks 1 to 7 are outside the published final exam scope. They appear in the review sheet for general revision and have no questions in this trainer.</div>
+      ${s.topics.map((t) => `<details class="sy"><summary><span class="label">Week ${t.week} · ${t.ch}</span><b>${esc(t.title)}</b>
+        <span class="row" style="gap:6px"><span class="tag e">${countFor(t.id, "e")} easy</span><span class="tag m">${countFor(t.id, "m")} med</span><span class="tag h">${countFor(t.id, "h")} hard</span></span></summary>
+        <div class="body"><div class="label">Key terms and formulas</div><ul>${t.terms.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div><button class="btn small" data-practice="${t.id}">Practice this topic</button></div></div></details>`).join("")}
+    </section>
+    <section class="panel"><h2>Sources</h2>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li>${s.name} Final Exam Review, Ajou University in Tashkent, 2026–2027 (the PDF you provided).</li>
+        <li>${s.name} course syllabus, Ajou University in Tashkent, 2026–2027.</li>
+        <li>${s.book}, assigned edition of the course textbook.</li>
+        <li>${s.short === "OM" ? "Course lecture examples: UrbanWear and LinguaLink." : "Course lecture example: LinguaLink."}</li></ul>
+      <p class="hint">Definitions in the review sheet are instructional paraphrases, and the assigned textbook edition has not been checked line by line. Numbers in calculation questions are illustrative. Check any doubtful point against your lecture notes.</p>
+    </section>`;
+    document.querySelectorAll("[data-practice]").forEach((b) => b.onclick = () => { d.prefs.topics = [b.dataset.practice]; save(); go("practice"); });
+  }
+
+  render();
+})();
+</script>
+
+</body></html>
